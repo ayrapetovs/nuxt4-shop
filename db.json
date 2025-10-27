@@ -80,6 +80,69 @@
           "date": "2024-05-06",
           "rating": 4,
           "text": "Хороший товар!"
+        },
+        {
+          "id": 1760973757577,
+          "author": "test",
+          "email": "test@test.ru",
+          "date": "20.10.2025",
+          "text": "qweqwqweqweqeqwqeqwewqeqw"
+        },
+        {
+          "id": 1760973793800,
+          "author": "movetonjkeee",
+          "email": "Stavan@bk.ru",
+          "date": "20.10.2025",
+          "text": "sadasdasdasdaasdasdasdasdsa"
+        },
+        {
+          "id": 1760974147313,
+          "author": "22222222222222222222222222222",
+          "email": "movetonjkee@gmail.com",
+          "date": "20.10.2025",
+          "text": "1111111111111111111111111111111111"
+        },
+        {
+          "id": 1760974350641,
+          "author": "33333333333333",
+          "email": "unit-tools@mass-project.dev",
+          "date": "20.10.2025",
+          "text": "33333333333333333333333333333333333333"
+        },
+        {
+          "id": 1760974435023,
+          "author": "55555555555",
+          "email": "test@test.ru",
+          "date": "20.10.2025",
+          "text": "555555555555555555555555555555"
+        },
+        {
+          "id": 1760974614400,
+          "author": "6666666666666",
+          "email": "test@test.ru",
+          "date": "20.10.2025",
+          "text": "6666666666666666666666666666"
+        },
+        {
+          "id": 1760974709048,
+          "author": "test",
+          "email": "test@test.ru",
+          "date": "20.10.2025",
+          "text": "77777777777777777777777"
+        },
+        {
+          "id": 1760974929551,
+          "author": "movetonjkeee",
+          "email": "movetonjkee@gmail.com",
+          "date": "20.10.2025",
+          "text": "88888888888888888888888888888"
+        },
+        {
+          "id": 1760975003240,
+          "author": "movetonjkeee",
+          "email": "test@test.ru",
+          "date": "20.10.2025",
+          "text": "131232132132132132121321321"
         }
       ]
     },
@@ -103,7 +166,16 @@
         "alias": "necklaces"
       },
       "created_at": "2025-08-01T07:12:33Z",
-      "updated_at": "2025-08-01T07:12:33Z"
+      "updated_at": "2025-08-01T07:12:33Z",
+      "reviews": [
+        {
+          "id": 1761147233319,
+          "author": "asdasdad",
+          "email": "weqq@weqeq",
+          "date": "22.10.2025",
+          "text": "asdasdassasassdaassadasdsa"
+        }
+      ]
     },
     {
       "id": "4",
@@ -187,7 +259,16 @@
         "alias": "rings"
       },
       "created_at": "2025-08-01T07:12:33Z",
-      "updated_at": "2025-08-01T07:12:33Z"
+      "updated_at": "2025-08-01T07:12:33Z",
+      "reviews": [
+        {
+          "id": 1761033285015,
+          "author": "test",
+          "email": "Stavan@bk.ru",
+          "date": "21.10.2025",
+          "text": "saasasdasdaasdsadsaassadasd"
+        }
+      ]
     },
     {
       "id": "8",
@@ -232,6 +313,236 @@
       "id": "1",
       "name": "Серьги",
       "alias": "earrings"
+    }
+  ],
+  "users": [
+    {
+      "email": "Stavand@bk.ru",
+      "password": "$2a$10$ED02hjRaVW9xQ8Mj3oiuOOPhxqx6ILEKfo1jZycaxqozDKm/6BiAK",
+      "name": "Samvel",
+      "id": 1
+    },
+    {
+      "email": "Stavand@bk2.ru",
+      "password": "$2a$10$zwod5nAgD1gDSzdqm4..xuAqzObJLDPd7CxBw8RITgjR7hmf75yRC",
+      "name": "Samvel",
+      "id": 2
+    },
+    {
+      "email": "Stavanqweqwd@bk232.ru",
+      "password": "$2a$10$i5SM/VnScJSqFTCnycWu7ucN9UURx.SmxYdLylqKtsr86lVb7DzWm",
+      "name": "test13123",
+      "id": 3
+    }
+  ],
+  "orders": [
+    {
+      "userId": 2,
+      "date": "2025-10-21",
+      "status": "Создан",
+      "total": 1050,
+      "items": [
+        {
+          "productId": "7",
+          "productName": "Infinity Ring Set",
+          "price": 150,
+          "quantity": 7
+        }
+      ],
+      "id": 1
+    },
+    {
+      "userId": 2,
+      "date": "2025-10-21",
+      "status": "Создан",
+      "total": 60,
+      "items": [
+        {
+          "productId": "1",
+          "productName": "Lira",
+          "price": 20,
+          "quantity": 3
+        }
+      ],
+      "id": 2
+    },
+    {
+      "userId": 2,
+      "date": "2025-10-21",
+      "status": "Создан",
+      "total": 60,
+      "items": [
+        {
+          "productId": "1",
+          "productName": "Lira",
+          "price": 20,
+          "quantity": 3
+        }
+      ],
+      "id": 3
+    },
+    {
+      "userId": 2,
+      "date": "2025-10-21",
+      "status": "Создан",
+      "total": 20,
+      "items": [
+        {
+          "productId": "1",
+          "productName": "Lira",
+          "price": 20,
+          "quantity": 1
+        }
+      ],
+      "id": 4
+    },
+    {
+      "userId": 3,
+      "date": "2025-10-21",
+      "status": "Создан",
+      "total": 20,
+      "address": "11",
+      "name": "test13123",
+      "items": [
+        {
+          "productId": "1",
+          "productName": "Lira",
+          "price": 20,
+          "quantity": 1
+        }
+      ],
+      "id": 5
+    },
+    {
+      "userId": 2,
+      "date": "2025-10-22",
+      "status": "Создан",
+      "total": 425,
+      "address": "Брат",
+      "name": "test",
+      "items": [
+        {
+          "productId": "5",
+          "productName": "Crystal Drop Earrings",
+          "price": 85,
+          "quantity": 5
+        }
+      ],
+      "id": 6
+    },
+    {
+      "userId": 1,
+      "date": "2025-10-22",
+      "status": "Создан",
+      "total": 2250,
+      "address": "Брат",
+      "name": "test",
+      "items": [
+        {
+          "productId": "3",
+          "productName": "Moonlight Necklace",
+          "price": 450,
+          "quantity": 5
+        }
+      ],
+      "id": 7
+    },
+    {
+      "userId": 1,
+      "date": "2025-10-27",
+      "status": "Создан",
+      "total": 6000,
+      "address": "Брат",
+      "name": "test",
+      "items": [
+        {
+          "productId": "2",
+          "productName": "Stella Diamond Ring",
+          "price": 1200,
+          "quantity": 5
+        }
+      ],
+      "id": 8
+    },
+    {
+      "userId": 1,
+      "date": "2025-10-27",
+      "status": "Создан",
+      "total": 20,
+      "address": "Брат",
+      "name": "test",
+      "items": [
+        {
+          "productId": "1",
+          "productName": "Lira",
+          "price": 20,
+          "quantity": 1
+        }
+      ],
+      "id": 9
+    },
+    {
+      "userId": 1,
+      "date": "2025-10-27",
+      "status": "Создан",
+      "total": 120,
+      "address": "asdada",
+      "name": "movetonjkeee",
+      "items": [
+        {
+          "productId": "1",
+          "productName": "Lira",
+          "price": 20,
+          "quantity": 6
+        }
+      ],
+      "id": 10
+    },
+    {
+      "userId": 1,
+      "date": "2025-10-27",
+      "status": "Создан",
+      "total": 8460,
+      "address": "asdada",
+      "name": "test",
+      "items": [
+        {
+          "productId": "1",
+          "productName": "Lira",
+          "price": 20,
+          "quantity": 3
+        },
+        {
+          "productId": "2",
+          "productName": "Stella Diamond Ring",
+          "price": 1200,
+          "quantity": 7
+        }
+      ],
+      "id": 11
+    },
+    {
+      "userId": 1,
+      "date": "2025-10-27",
+      "status": "Создан",
+      "total": 355,
+      "address": "asdada",
+      "name": "test",
+      "items": [
+        {
+          "productId": "1",
+          "productName": "Lira",
+          "price": 20,
+          "quantity": 5
+        },
+        {
+          "productId": "5",
+          "productName": "Crystal Drop Earrings",
+          "price": 85,
+          "quantity": 3
+        }
+      ],
+      "id": 12
     }
   ]
 }

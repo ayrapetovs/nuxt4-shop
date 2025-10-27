@@ -2,17 +2,17 @@
 	<div>
 		<Form @submit="onSubmit" v-slot="{ errors }">
 			<Field name="review" as="div" :rules="reviewRules" v-slot="{ field }">
-				<UITheInput input="textarea" variant="gray" placeholder="Отзыв*" v-bind="field" />
+				<UITheTextarea variant="gray" placeholder="Отзыв*" v-bind="field" />
 				<p v-if="errors.review" class="error-text">{{ errors.review }}</p>
 			</Field>
 
 			<Field name="name" as="div" :rules="nameRules" v-slot="{ field }">
-				<UITheInput input="input" variant="gray" placeholder="Ваше имя*" v-bind="field" />
+				<UITheInput variant="gray" placeholder="Ваше имя*" v-bind="field" />
 				<p v-if="errors.name" class="error-text">{{ errors.name }}</p>
 			</Field>
 
 			<Field name="email" as="div" :rules="emailRules" v-slot="{ field }">
-				<UITheInput input="input" variant="gray" placeholder="Ваш email" v-bind="field" />
+				<UITheInput variant="gray" placeholder="Ваш email" v-bind="field" />
 				<p v-if="errors.email" class="error-text">{{ errors.email }}</p>
 			</Field>
 
@@ -28,6 +28,8 @@
 import { Form, Field } from 'vee-validate';
 import * as yup from 'yup';
 
+const config = useRuntimeConfig();
+const API_URL = config.public.apiurl;
 const success = ref(false);
 const route = useRoute();
 const emit = defineEmits(['review-submitted']);
@@ -42,8 +44,9 @@ const emailRules = yup.string().email('Введите корректный email
 const onSubmit = async (values, { resetForm }) => {
 	try {
 		const productId = route.params.id;
-		const res = await fetch(`http://localhost:3002/products/${productId}`);
-		const product = await res.json();
+
+		const { data: product } = await useFetch(`${API_URL}/products/${productId}`);
+		const productValue = product.value;
 
 		const newReview = {
 			id: Date.now(),
@@ -53,18 +56,13 @@ const onSubmit = async (values, { resetForm }) => {
 			text: values.review,
 		};
 
-		let updatedReviews = [];
+		const updatedReviews = productValue?.reviews
+			? productValue.reviews.concat(newReview)
+			: [newReview];
 
-		if (product.reviews) {
-			updatedReviews = product.reviews.concat(newReview);
-		} else {
-			updatedReviews = [newReview];
-		}
-
-		await fetch(`http://localhost:3002/products/${productId}`, {
+		await useFetch(`${API_URL}/products/${productId}`, {
 			method: 'PATCH',
-			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({ reviews: updatedReviews }),
+			body: { reviews: updatedReviews },
 		});
 
 		success.value = true;

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 const route = useRoute();
-const { data: productData } = await useFetch<Product>(
-	`http://localhost:3002/products/${route.params.id}`,
-);
-const product = productData.value;
+const config = useRuntimeConfig();
+const API_URL = config.public.apiurl;
+const { data: productData } = await useFetch<Product>(`${API_URL}/products/${route.params.id}`);
+const product = reactive(productData.value || {});
 const activeTab = ref('desc');
 const cart = useCartStore();
 
@@ -20,15 +20,14 @@ function addProductToCart() {
 }
 
 function handleReviewSubmitted(newReview) {
-	if (!product.value.reviews) product.value.reviews = [];
-	product.value.reviews.push(newReview);
+	if (!product.reviews) product.reviews = [];
+	product.reviews.unshift(newReview);
 }
 
 const tabs = [
 	{ key: 'desc', label: 'Описание' },
-	{ key: 'reviews', label: 'Отзывы'},
+	{ key: 'reviews', label: 'Отзывы' },
 ];
-
 </script>
 
 <template>
@@ -245,20 +244,8 @@ const tabs = [
 			}
 		}
 	}
-
-	// .product-tabs__body
-
-	&__body {
-	}
 }
-.product-tab {
-	// .product-tab__inner
 
-	&__inner {
-	}
-}
-.detail-text {
-}
 .reviews {
 	display: flex;
 	align-items: flex-start;
@@ -302,15 +289,13 @@ const tabs = [
 			color: #707070;
 		}
 	}
-
-	// .review-item__body
-
-	&__body {
-	}
 }
-.product-rating {
-}
+
 .reviews-form {
 	flex: 1 1 40%;
+}
+
+.detail-favorite {
+	display: block !important;
 }
 </style>

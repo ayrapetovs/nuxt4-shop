@@ -3,7 +3,9 @@
 </script>
 
 <template>
-
+	<div>
+		Контакты
+	</div>
 </template>
 
 <style scoped>

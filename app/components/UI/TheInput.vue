@@ -1,21 +1,15 @@
 <script setup lang="ts">
-const { variant, input } = defineProps<{
+const { variant } = defineProps<{
 	variant: 'gray' | 'black';
-	input?: 'textarea' | 'input';
 }>();
 const data = defineModel<string>();
 </script>
 
 <template>
-	<textarea
-		v-if="input == 'textarea'"
-		v-model="data"
-		:class="[$style[variant], $style.input]"
-	></textarea>
-	<input v-else v-model="data" :class="[$style[variant], $style.input]" />
+	<input v-model="data" :class="[variant]" class="input" />
 </template>
 
-<style module>
+<style scoped>
 .input {
 	padding: 12px 0;
 	background: none;

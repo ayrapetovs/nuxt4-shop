@@ -1,15 +1,25 @@
-export const useAuthStore = defineStore('auth', () => {
-	const token = ref<string | undefined>();
+export const useAuthStore = defineStore(
+	'auth',
+	() => {
+		const token = ref<string | null>();
+		const user = ref<string | null>();
 
-	function setToken(value: string) {
-		token.value = value;
-	}
+		function setToken(value: string) {
+			token.value = value;
+		}
 
-	function clearToken() {
-		token.value = undefined;
-	}
+		function setUser(value: any) {
+			user.value = value;
+		}
 
-	return { token, setToken, clearToken}
-}, {
-	persist: true
-});
+		function logout() {
+			token.value = null;
+			user.value = null;
+		}
+
+		return { token, user, setToken, setUser, logout };
+	},
+	{
+		persist: true
+	},
+);

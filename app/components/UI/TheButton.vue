@@ -2,6 +2,8 @@
 const { color = 'primary' } = defineProps<{
 	color: 'primary' | 'ghost';
 }>();
+
+
 </script>
 
 <template>

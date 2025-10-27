@@ -1,34 +1,21 @@
 <script setup lang="ts">
-interface Product {
-	id: number;
-	name: string;
-	price: number;
-	short_desc: string;
-	long_desc: string;
-	sku: string;
-	discount: number;
-	images: string[];
-	category_id: number;
-	category: Category;
-	created_at: string;
-	updated_at: string;
-}
+import {Product} from '@/interfaces/product.interface.ts'
 
 // Объявляем props с типом Product
 const product = defineProps<Product>();
 
-const isHovered = ref(false);
+
 
 
 </script>
 
 <template>
-	<div class="product-card" @mouseenter="isHovered = true" @mouseleave="isHovered = false">
+	<div class="product-card">
 		<div class="product-card__header">
 			<div class="labels">
 				<div v-if="product.discount > 0" class="label">{{ product.discount }}%</div>
 			</div>
-			<AddFavorite :id="product.id" :is-show="isHovered" />
+			<AddFavorite :id="product.id" />
 
 			<NuxtLink :to="`/catalog/${product.id}`">
 				<img :src="`${product.images[0]}`" :alt="product.name" />
@@ -52,6 +39,10 @@ const isHovered = ref(false);
 	&:hover {
 		h3 {
 			color: var(--accent);
+		}
+
+		.favorite {
+			display: block !important;
 		}
 	}
 

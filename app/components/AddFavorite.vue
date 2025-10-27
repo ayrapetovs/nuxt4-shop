@@ -1,15 +1,15 @@
 <script setup lang="ts">
-const { id, isShow } = defineProps({
+const { id } = defineProps({
 	id: Number,
-	isShow: Boolean,
 });
+
 
 const favoriteStore = useFavoritesStore();
 </script>
 
 <template>
 	<button
-		v-show="isShow || favoriteStore.isFavorite(id)"
+		v-show="favoriteStore.isFavorite(id)"
 		class="favorite"
 		@click.stop.prevent="() => favoriteStore.toggleFavorite(id)"
 	>

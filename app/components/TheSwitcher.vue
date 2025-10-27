@@ -14,7 +14,6 @@ const props = defineProps({
 
 <template>
   <div class="switcher">
-
     <input
         type="checkbox"
         class="ios8-switch"
@@ -44,9 +43,9 @@ input[type="checkbox"].ios8-switch + label:before {
   display: block;
   left: 0;
   top: 0;
-  width: 40px; /* x*5 */
-  height: 24px; /* x*3 */
-  border-radius: 16px; /* x*2 */
+  width: 40px;
+  height: 24px;
+  border-radius: 16px;
   background: #707070;
   border: 1px solid #d9d9d9;
   -webkit-transition: all 0.3s;
@@ -58,9 +57,9 @@ input[type="checkbox"].ios8-switch + label:after {
   display: block;
   left: 2px;
   top: 2px;
-  width: 20px; /* x*3 */
-  height: 20px; /* x*3 */
-  border-radius: 16px; /* x*2 */
+  width: 20px;
+  height: 20px;
+  border-radius: 16px;
   background: #fff;
   border: 1px solid #d9d9d9;
   -webkit-transition: all 0.3s;

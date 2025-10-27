@@ -3,18 +3,71 @@ import { Form, Field } from 'vee-validate';
 import * as yup from 'yup';
 
 const cart = useCartStore();
-	const auth = useCookie<{token: string}>('auth');
+const auth = useCookie<{ token: string }>('auth');
+const config = useRuntimeConfig();
+const API_URL = config.public.apiurl;
+const authStore = useAuthStore();
 
 const schema = yup.object({
-	email: yup.string().email('Введите корректный email').required('Email обязателен'),
-	password: yup.string().min(6, 'Минимум 6 символов').required('Введите пароль'),
+	email: yup.string().email('Введите корректный email'),
+	password: yup.string().min(6, 'Минимум 6 символов'),
 	address: yup.string().required('Введите адрес доставки'),
 	name: yup.string().required('Введите имя'),
 });
 
-const onSubmit = (values: any) => {
-	console.log('✅ Данные формы:', values);
-	alert('Форма прошла валидацию!');
+const onSubmit = async (values: any) => {
+	try {
+		if (!cart.items.length) {
+			console.log('Пустая корзина');
+			return;
+		}
+
+		let userId = authStore.user?.id;
+		if (!userId) {
+			const data = await $fetch<RegisterResponse>(`${API_URL}/register`, {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: {
+					email: values.email,
+					password: values.password,
+					name: values.name,
+				},
+			});
+
+			authStore.setToken(data.accessToken);
+			authStore.setUser(data.user);
+			userId = data.user.id;
+		}
+
+		const newOrder = {
+			userId,
+			date: new Date().toISOString().split('T')[0],
+			status: 'Создан',
+			total: cart.totalPrice,
+			address: values.address,
+			name: values.name,
+			items: cart.items.map((item) => ({
+				productId: item.id,
+				productName: item.name,
+				price: item.price,
+				quantity: item.quantity,
+			})),
+		};
+
+		const createdOrder = await $fetch(`${API_URL}/orders`, {
+			method: 'POST',
+			headers: {
+				'Content-Type': 'application/json',
+				Authorization: `Bearer ${auth.value?.token}`,
+			},
+			body: newOrder,
+		});
+
+		navigateTo(`/cart/ordered?id=${createdOrder.id}`);
+		cart.clearCart();
+	} catch (error) {
+		console.error('Ошибка', error);
+	}
 };
 </script>
 
@@ -101,13 +154,7 @@ const onSubmit = (values: any) => {
 	}
 }
 .cart {
-	// .cart__inner
-
-	&__inner {
-	}
-
 	// .cart__body
-
 	&__body {
 		display: flex;
 		align-items: flex-start;

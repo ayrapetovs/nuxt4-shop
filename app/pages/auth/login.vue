@@ -1,31 +1,22 @@
 <script setup lang="ts">
+
+const config = useRuntimeConfig();
+const API_URL = config.public.apiurl;
 const email = ref<string | undefined>('');
 const password = ref<string | undefined>('');
-
-const authStore = useAuthStore()
-
-interface LoginResponse {
-	token: string;
-	user: User;
-}
-
-interface User {
-	id: number;
-	name: string;
-	email: string;
-	phone: string;
-	delivery_address: string;
-}
+const authStore = useAuthStore();
 
 async function login() {
-	const data = await $fetch<LoginResponse>('http://localhost:3000/api/auth/login', {
+	const data = await $fetch<LoginResponse>(`${API_URL}/login`, {
 		method: 'POST',
 		body: {
 			email: email.value,
 			password: password.value,
 		},
 	});
-	authStore.setToken(data.token);
+	authStore.setToken(data.accessToken);
+	authStore.setUser(data.user);
+
 	navigateTo('/account');
 }
 </script>
@@ -39,8 +30,9 @@ async function login() {
 				<UITheInput v-model="password" variant="gray" placeholder="Пароль" type="password" />
 			</div>
 			<div class="login-form__actions">
-				<UITheButton @click.stop.prevent="login" color="ghost">Вход</UITheButton>
-				<NuxtLink to="/auth/restore">Забыли пароль?</NuxtLink>
+				<UITheButton @click.prevent.stop="login" color="ghost">Вход</UITheButton>
+				<NuxtLink to="/auth/register">Регистрация</NuxtLink>
+				<!-- <NuxtLink to="/auth/restore">Забыли пароль?</NuxtLink> -->
 			</div>
 		</form>
 	</div>
